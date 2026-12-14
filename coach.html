@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://rhuncukkrwwhmzfdraai.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Y2Fit Coach">
+<link rel="manifest" href="coach.webmanifest">
+<link rel="icon" href="coach-icon-192.png">
+<link rel="apple-touch-icon" href="coach-icon-180.png">
+<title>Y2Fit Coach</title>
+<style>
+:root{--bg:#0b0b0c;--card:#161618;--card2:#1d1d20;--line:#2a2a2e;--text:#f2f2f3;--muted:#a3a3aa;--chrome:linear-gradient(180deg,#f4f4f5,#b9b9bf);--good:#7ddc9a;--warn:#f5c26b;--danger:#f78b8b;--blue:#8cb8ff}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 12px}header img{height:34px;width:34px;border-radius:8px}header h1{font-size:18px;margin:0;flex:1}header .who{color:var(--muted);font-size:12px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#111113;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:13px;line-height:1;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+.tabs button.on{color:var(--text)}.tabs svg{width:22px;height:22px}.tabs .n{position:absolute;top:5px;left:calc(50% + 6px);background:var(--danger);color:#111;border-radius:9px;font-size:11px;padding:2px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+h2{font-size:20px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.muted{color:var(--muted)}.small{font-size:13px}.err{color:var(--danger)}
+input,select,textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 14px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--chrome);color:#111;border:0}.btn.full{width:100%}.btn:disabled{opacity:.5}.btn.good{border-color:#2f6b43;color:var(--good)}.btn.bad{color:var(--danger)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 0 auto}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}.filters input,.filters select{padding:9px 10px;font-size:15px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}.chip{flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:7px 13px;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:14px}.chip.on{background:var(--text);color:#111;border-color:var(--text)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid var(--line);cursor:pointer;color:inherit;text-decoration:none}.item:first-child{border-top:0}
+.item .t{flex:1;min-width:0}.item .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .sub{color:var(--muted);font-size:13px}.item .dt{color:var(--muted);font-size:13px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:transparent}.dot.new{background:var(--blue)}.dot.wait{background:var(--warn)}
+.tag{display:inline-block;font-size:12px;border-radius:7px;padding:2px 7px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+.tag.ci{color:var(--blue);border-color:#2b4466}.tag.q{color:var(--warn);border-color:#6b5428}.tag.ok{color:var(--good);border-color:#2f6b43}.tag.no{color:var(--danger);border-color:#6b2f2f}
+dl{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 12px;margin:0}dt{color:var(--muted);font-size:14px}dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos figure{margin:0}.photos img{width:100%;border-radius:10px;display:block;background:#000;cursor:zoom-in}.photos figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:3px}
+.big{position:fixed;inset:0;background:#000;z-index:20;display:flex;align-items:center;justify-content:center}.big img{max-width:100%;max-height:100%}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:15px;padding:4px 0;margin:0 0 4px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:#111;border-radius:10px;padding:10px 16px;font-weight:600;z-index:30;max-width:90%;text-align:center}
+.linkbox{font-size:13px;word-break:break-all;color:var(--muted);background:var(--card2);border-radius:9px;padding:8px 10px;margin:6px 0}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.login{max-width:380px;margin:8vh auto 0}.login img{display:block;width:72px;height:72px;border-radius:16px;margin:0 auto 10px}.login h1{text-align:center;font-size:22px;margin:0 0 4px}
+.stat{display:flex;gap:8px;margin:0 0 6px}.stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="muted">Loading…</p></div>
+<nav class="tabs" id="tabs" hidden></nav>
+<script>
+(function(){'use strict';
+var CFG={"url":"https://rhuncukkrwwhmzfdraai.supabase.co","key":"sb_publishable_ODYujb5J1T3SEvOpRlf1UQ_gN1gVOIi","coach":"","intake":[{"title":"Personal information","questions":[{"id":"full_name","label":"Full name"},{"id":"age","label":"Age","unit":"years"},{"id":"date_of_birth","label":"Date of birth"},{"id":"gender","label":"Sex"},{"id":"height_cm","label":"Height","unit":"cm"},{"id":"current_weight_kg","label":"Current weight","unit":"kg"},{"id":"phone","label":"Phone number"},{"id":"email","label":"Email address"},{"id":"plan_language","label":"What language would you prefer for your nutrition and workout plans?"},{"id":"whatsapp","label":"WhatsApp number"},{"id":"country","label":"Country"},{"id":"city","label":"City"},{"id":"occupation","label":"Occupation"},{"id":"emergency_contact","label":"Emergency contact"},{"id":"timezone","label":"Client time zone"}]},{"title":"Goals","questions":[{"id":"primary_goal","label":"What is your primary fitness goal?"},{"id":"target_weight_kg","label":"Target weight, if relevant","unit":"kg"},{"id":"priority_muscles","label":"Which muscle groups would you like to prioritise?"},{"id":"experience_level","label":"Previous training experience"},{"id":"goal_weight_kg","label":"Goal weight","unit":"kg"},{"id":"secondary_goals","label":"Do you have any secondary goals?"},{"id":"target_date","label":"Do you have a target date?"},{"id":"training_years","label":"How many years have you been training?","unit":"years"},{"id":"motivation","label":"How motivated do you feel?"},{"id":"biggest_challenges","label":"What are your biggest challenges?"},{"id":"coaching_expectations","label":"What do you expect from coaching?"},{"id":"previous_barriers","label":"What has prevented you from reaching your goals previously?"},{"id":"upcoming_events","label":"Any upcoming events or travel plans that could affect your training?"}]},{"title":"Training","questions":[{"id":"days_realistic","label":"How many days per week can you train?"},{"id":"training_location","label":"Where do you prefer to work out?"},{"id":"equipment","label":"Which equipment do you have at home?"},{"id":"session_minutes","label":"How long can each session be?","unit":"min"},{"id":"current_injuries","label":"Any injuries or exercise limitations?"},{"id":"training_time","label":"Preferred workout time"},{"id":"cannot_perform","label":"Are there any exercises you cannot perform?"},{"id":"days_wanted","label":"How many days per week do you WANT to train?"},{"id":"available_days","label":"Which days are available?"},{"id":"enjoyed_exercises","label":"Which exercises do you enjoy?"},{"id":"disliked_exercises","label":"Which exercises do you dislike?"},{"id":"structured_before","label":"Have you followed a structured training program before?"},{"id":"other_sports","label":"Do you participate in other sports?"},{"id":"avg_daily_steps","label":"How many steps do you average daily?","unit":"steps"},{"id":"does_cardio","label":"Do you currently perform cardio?"},{"id":"cardio_machines","label":"Which cardio machines do you have access to?"}]},{"title":"Nutrition","questions":[{"id":"food_allergies","label":"Food allergies"},{"id":"dietary_restrictions","label":"Dietary restrictions"},{"id":"foods_disliked","label":"Foods you dislike"},{"id":"meals_per_day","label":"How many meals a day do you prefer?"},{"id":"owns_food_scale","label":"Do you have a digital kitchen food scale?"},{"id":"activity_level","label":"General daily activity level"},{"id":"supplements_willing","label":"Can you buy supplements if recommended?"},{"id":"food_intolerances","label":"Do you have any food intolerances?"},{"id":"cannot_eat","label":"Are there any foods you cannot eat?"},{"id":"foods_enjoyed","label":"What foods do you enjoy?"},{"id":"wake_time","label":"What time do you usually wake up?"},{"id":"sleep_time","label":"What time do you usually sleep?"},{"id":"working_hours","label":"Regular or irregular working hours?"},{"id":"cuisines","label":"Do you prefer specific cuisines?"},{"id":"cooks_own_meals","label":"Do you cook your own meals?"},{"id":"kitchen_access","label":"Do you have access to a kitchen?"},{"id":"daily_food_budget","label":"Approximate daily food budget"},{"id":"protein_access","label":"Which protein sources can you regularly buy?"},{"id":"carb_preferences","label":"Which carbohydrate sources do you prefer?"},{"id":"fat_preferences","label":"Which fat sources do you prefer?"},{"id":"water_litres","label":"How much water do you drink daily?","unit":"L"},{"id":"eats_out_often","label":"Do you frequently eat outside?"},{"id":"meals_out_per_week","label":"How many meals do you usually eat outside per week?"},{"id":"dieted_before","label":"Have you followed a diet plan before?"},{"id":"diet_difficulties","label":"What difficulties have you experienced with previous diets?"}]},{"title":"Health","questions":[{"id":"medical_conditions","label":"Any medical conditions your coach should know about?"},{"id":"medications","label":"Any medications that could affect exercise or nutrition?"},{"id":"surgeries","label":"Have you had surgery that may affect exercise?"},{"id":"doctor_restrictions","label":"Has a healthcare professional advised you to avoid or modify physical activity?"},{"id":"exertion_symptoms","label":"Have you ever had chest pain, unexplained fainting or dizziness during physical activity?"},{"id":"medical_clearance","label":"Do you need medical clearance from a doctor before starting exercise?"},{"id":"pregnancy_status","label":"Are you pregnant or postpartum?"},{"id":"previous_injuries","label":"Have you experienced any previous injuries?"},{"id":"injury_body_parts","label":"Which body parts were affected?"},{"id":"injury_when","label":"When did the injuries occur?"},{"id":"pain_movements","label":"Do you experience pain during particular movements?"},{"id":"physical_limitations","label":"Do you have any physical limitations?"},{"id":"health_concerns","label":"Any other health concerns your coach should know about?"},{"id":"health_notes","label":"Detailed health notes"}]},{"title":"Supplements","questions":[{"id":"current_supplements","label":"Are you currently taking any supplements?"},{"id":"supplement_interest","label":"Interested in supplements, or prefer food-only nutrition?"},{"id":"protein_powder_ok","label":"Are you comfortable using protein powder?"},{"id":"supplement_budget","label":"Approximate monthly supplement budget"},{"id":"previous_supplements","label":"Which supplements have you used previously?"},{"id":"supplement_reactions","label":"Any supplement allergies or adverse reactions?"},{"id":"supplements_avoid","label":"Do you prefer to avoid certain supplements?"}]},{"title":"Additional information","questions":[{"id":"owns_body_scale","label":"Do you have a body weight scale at home?"},{"id":"additional_info","label":"Anything else you want your coach to know?"},{"id":"sleep_hours","label":"Average sleep duration","unit":"hours"},{"id":"sleep_quality","label":"Sleep quality"},{"id":"stress_level","label":"Typical daily stress level"},{"id":"work_schedule","label":"Work schedule"},{"id":"sitting_hours","label":"Daily sitting time","unit":"hours"},{"id":"general_activity","label":"General physical activity"},{"id":"lifestyle_steps","label":"Typical daily step count","unit":"steps"},{"id":"recovery_difficulties","label":"Recovery difficulties"},{"id":"smoking","label":"Smoking status"},{"id":"alcohol","label":"Alcohol use"},{"id":"other_lifestyle","label":"Other lifestyle factors relevant to training"}]}],"checkin":[{"title":"Weigh-in","questions":[{"id":"full_name","label":"Your name"},{"id":"weight_kg","label":"Body weight","unit":"kg"}]},{"title":"Training","questions":[{"id":"days_trained","label":"How many days did you train?"},{"id":"cardio_minutes","label":"Cardio in total","unit":"min"},{"id":"average_steps","label":"Average daily steps","unit":"steps"}]},{"title":"Diet","questions":[{"id":"diet_adherence","label":"How did the diet go?"},{"id":"hunger_level","label":"Hunger (1 = not hungry, 10 = very hungry)"}]},{"title":"Sleep & energy","questions":[{"id":"sleep_hours","label":"Average sleep per night","unit":"hours"},{"id":"sleep_quality","label":"Sleep quality (1–10)"},{"id":"energy_level","label":"Energy (1–10)"},{"id":"stress_level","label":"Stress (1–10)"}]},{"title":"Measurements","questions":[{"id":"waist_cm","label":"Waist","unit":"cm"},{"id":"hip_cm","label":"Hips","unit":"cm"},{"id":"chest_cm","label":"Chest","unit":"cm"},{"id":"arm_cm","label":"Arm","unit":"cm"},{"id":"thigh_cm","label":"Thigh","unit":"cm"},{"id":"body_fat_pct","label":"Body fat","unit":"%"}]},{"title":"How did it go?","questions":[{"id":"client_feedback","label":"Anything your coach should know (wins, problems, questions)?"}]}],"v":1};
+var DAY=86400000,KEEP=183;
+var BASE=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
+var S={sess:null,subs:null,clients:null,links:null,filter:{status:'new',kind:'all',client:'',from:'',to:''},cq:'',cs:'active'};
+var LABELS={},UNITS={};[CFG.intake,CFG.checkin].forEach(function(secs){secs.forEach(function(s){s.questions.forEach(function(q){if(!LABELS[q.id])LABELS[q.id]=q.label;if(q.unit&&!UNITS[q.id])UNITS[q.id]=q.unit;});});});
+var app=document.getElementById('app'),tabs=document.getElementById('tabs');
+
+// ───────── small helpers (text only, never HTML) ─────────
+function h(tag,attrs){var e=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==='text')e.textContent=v;else if(k==='cls')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}
+ for(var i=2;i<arguments.length;i++)add(e,arguments[i]);return e;}
+function add(e,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(e,x);});return;}e.appendChild(typeof c==='string'||typeof c==='number'?document.createTextNode(String(c)):c);}
+function show(){app.textContent='';for(var i=0;i<arguments.length;i++)add(app,arguments[i]);window.scrollTo(0,0);}
+function toast(t){var old=document.querySelectorAll('.toast');for(var i=0;i<old.length;i++)old[i].remove();var d=h('div',{cls:'toast',text:t});document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+function fmtDate(s){if(!s)return '';var d=new Date(s);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'});}
+function fmtWhen(s){if(!s)return '';var d=new Date(s),now=new Date();var t=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});if(d.toDateString()===now.toDateString())return 'Today '+t;var y=new Date(now.getTime()-DAY);if(d.toDateString()===y.toDateString())return 'Yesterday '+t;return fmtDate(s)+' · '+t;}
+function iso(d){return new Date(d).toISOString();}
+function fmtVal(id,v){if(v===null||v===undefined||v==='')return '';if(Array.isArray(v))return v.join(', ');if(v===true)return 'Yes';if(v===false)return 'No';return String(v)+(UNITS[id]&&typeof v==='number'?' '+UNITS[id]:'');}
+function icon(name){var p={inbox:'M3 13h4l2 3h6l2-3h4M5 5h14l2 8v6H3v-6z',users:'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',link:'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',bell:'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4',apps:'M9 4h6l1 2h3v14H5V6h3zM9 11h6M9 15h4',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',more:'M5 12h.01M12 12h.01M19 12h.01'}[name];
+ var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');var pa=document.createElementNS('http://www.w3.org/2000/svg','path');pa.setAttribute('d',p);s.appendChild(pa);return s;}
+
+// ───────── login (kept on this device until "Sign out") ─────────
+function saveSess(s){S.sess=s;try{if(s)localStorage.setItem('y2c-sess',JSON.stringify(s));else localStorage.removeItem('y2c-sess');}catch(e){}}
+function loadSess(){try{return JSON.parse(localStorage.getItem('y2c-sess')||'null');}catch(e){return null;}}
+function toSess(d){return{access:d.access_token,refresh:d.refresh_token,exp:d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600),email:d.user&&d.user.email};}
+function raw(method,path,body,token,extra){var hd={apikey:CFG.key,'Content-Type':'application/json'};if(token)hd.Authorization='Bearer '+token;if(extra)for(var k in extra)hd[k]=extra[k];
+ return fetch(CFG.url+path,{method:method,headers:hd,body:body===undefined?undefined:JSON.stringify(body)}).then(function(r){return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null;}catch(e){d=t;}if(!r.ok){var m=(d&&(d.msg||d.message||d.error_description||d.error))||('Error '+r.status);var er=new Error(String(m));er.status=r.status;throw er;}return d;});},function(){throw new Error('No internet connection. Try again.');});}
+var refreshing=null;
+function token(){if(!S.sess)return Promise.reject(signedOut());if(S.sess.exp-60>Date.now()/1000)return Promise.resolve(S.sess.access);
+ if(!refreshing)refreshing=raw('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:S.sess.refresh}).then(function(d){var s=toSess(d);s.email=s.email||S.sess.email;saveSess(s);return s.access;},function(e){if(e.status){saveSess(null);throw signedOut();}throw e;}).finally(function(){refreshing=null;});
+ return refreshing;}
+function signedOut(){var e=new Error('Please sign in again.');e.signedOut=true;return e;}
+function api(method,path,body,prefer){return token().then(function(t){return raw(method,'/rest/v1/'+path,body,t,prefer?{Prefer:prefer}:null);}).catch(function(e){if(e.signedOut||e.status===401){saveSess(null);loginView(e.message);}throw e;});}
+function fail(e){if(!e||e.signedOut)return;toast(e.message||'Something went wrong.');}
+
+function loginView(msg){tabs.hidden=true;var em=h('input',{type:'email',autocomplete:'username',placeholder:'Email'}),pw=h('input',{type:'password',autocomplete:'current-password',placeholder:'Password'});
+ var code=h('input',{inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',placeholder:'6-digit code'});var codeBox=h('div',{hidden:true},h('label',{text:'Two-step login is on: type the 6-digit code from your authenticator app'}),code);
+ var err=h('p',{cls:'err small',text:msg||''});var btn=h('button',{cls:'btn main full',type:'submit',text:'Sign in'});var pending=null;
+ var f=h('form',{cls:'card',onsubmit:function(ev){ev.preventDefault();err.textContent='';btn.disabled=true;
+  var p=pending?verify(pending,code.value):raw('POST','/auth/v1/token?grant_type=password',{email:em.value.trim(),password:pw.value}).then(function(d){var s=toSess(d);
+   return raw('GET','/auth/v1/user',undefined,s.access).then(function(u){var fs=(u.factors||[]).filter(function(x){return x.factor_type==='totp'&&x.status==='verified';});if(fs.length){pending={sess:s,factor:fs[0].id};codeBox.hidden=false;code.focus();throw new Error('Type the 6-digit code.');}return s;});});
+  p.then(function(s){return raw('POST','/rest/v1/rpc/is_coach',{},s.access).then(function(ok){if(ok!==true)throw new Error('This login is not the coach account.');saveSess(s);pw.value='';start();});}).catch(function(e){err.textContent=e.message;}).finally(function(){btn.disabled=false;});}},
+  h('label',{text:'Email'}),em,h('label',{text:'Password'}),pw,codeBox,h('div',{style:'height:14px'}),btn,err);
+ show(h('div',{cls:'login'},h('img',{src:'coach-icon-192.png',alt:''}),h('h1',{text:'Y2Fit Coach'}),h('p',{cls:'muted small',style:'text-align:center',text:'Private — coach login only'}),f));}
+function verify(p,c){if(!/^\d{6}$/.test(c.trim()))return Promise.reject(new Error('Type the 6-digit code from your authenticator app.'));
+ return raw('POST','/auth/v1/factors/'+encodeURIComponent(p.factor)+'/challenge',{},p.sess.access).then(function(ch){return raw('POST','/auth/v1/factors/'+encodeURIComponent(p.factor)+'/verify',{challenge_id:ch.id,code:c.trim()},p.sess.access);}).then(function(d){var s=toSess(d);s.email=s.email||p.sess.email;return s;});}
+function signOut(){var t=S.sess&&S.sess.access;saveSess(null);S.subs=S.clients=S.links=null;if(t)raw('POST','/auth/v1/logout?scope=local',{},t).catch(function(){});loginView('Signed out.');}
+
+// ───────── data ─────────
+function since(){return iso(Date.now()-KEEP*DAY);}
+function loadSubs(){return api('GET','form_submissions?select=id,kind,desktop_id,submitted_at,reviewed_at,decision,decided_at,imported_at,name:form->answers->>full_name,weight:form->answers->>weight_kg&submitted_at=gte.'+encodeURIComponent(since())+'&order=submitted_at.desc&limit=1000').then(function(r){S.subs=r;return r;});}
+function loadClients(){return api('GET','dash_clients?select=*&order=full_name.asc').then(function(r){S.clients=r;return r;});}
+function loadAll(){return Promise.all([loadSubs(),loadClients(),S.site===false?null:loadApps()]);}
+function clientName(id){var c=(S.clients||[]).filter(function(x){return x.desktop_id===id;})[0];return c?c.full_name:null;}
+function nameOf(s){return (s.desktop_id&&clientName(s.desktop_id))||s.name||'Client';}
+function kindTag(k){return k==='checkin'?h('span',{cls:'tag ci',text:'Check-in'}):h('span',{cls:'tag q',text:k==='new_client'?'New client':'Questionnaire'});}
+function isNew(s){return s.kind==='new_client'?!s.decision:!s.reviewed_at;}
+function statusTag(s){if(s.kind==='new_client'){if(s.decision==='approved')return h('span',{cls:'tag ok',text:'Approved'});if(s.decision==='dismissed')return h('span',{cls:'tag no',text:'Not added'});return h('span',{cls:'tag q',text:'Waiting for approval'});}
+ return s.reviewed_at?h('span',{cls:'tag ok',text:'Reviewed'}):h('span',{cls:'tag ci',text:'New'});}
+
+// ───────── tabs ─────────
+function drawTabs(cur){tabs.hidden=false;tabs.textContent='';var n=(S.subs||[]).filter(isNew).length;
+ [['inbox','Inbox','inbox',n],['apps','Apps','apps',(S.apps||[]).filter(appIsNew).length],['clients','Clients','users',0],['website','Website','globe',0],['more','More','more',0]].forEach(function(t){var b=h('button',{cls:cur===t[0]?'on':'',onclick:function(){location.hash=t[0];}},icon(t[2]),t[1],t[3]?h('span',{cls:'n',text:String(t[3])}):null);tabs.appendChild(b);});}
+function head(title){return h('header',null,h('img',{src:'coach-icon-192.png',alt:''}),h('h1',{text:title}),h('button',{cls:'btn',style:'padding:7px 10px;font-size:13px',onclick:signOut,text:'Sign out'}));}
+
+// ───────── inbox ─────────
+function inboxView(){drawTabs('inbox');var f=S.filter;var all=S.subs||[];
+ var rows=all.filter(function(s){if(f.status==='new'&&!isNew(s))return false;if(f.status==='done'&&isNew(s))return false;if(f.kind!=='all'&&(f.kind==='checkin'?s.kind!=='checkin':s.kind==='checkin'))return false;
+  if(f.client&&String(s.desktop_id)!==f.client)return false;if(f.from&&s.submitted_at<iso(f.from+'T00:00:00'))return false;if(f.to&&s.submitted_at>iso(f.to+'T23:59:59'))return false;return true;});
+ var chip=function(k,v,l){return h('button',{cls:'chip'+(f[k]===v?' on':''),onclick:function(){f[k]=v;inboxView();},text:l});};
+ var csel=h('select',{onchange:function(){f.client=this.value;inboxView();}},h('option',{value:'',text:'All clients'}),(S.clients||[]).map(function(c){return h('option',{value:String(c.desktop_id),selected:f.client===String(c.desktop_id),text:c.full_name});}));
+ var from=h('input',{type:'date',value:f.from,onchange:function(){f.from=this.value;inboxView();}}),to=h('input',{type:'date',value:f.to,onchange:function(){f.to=this.value;inboxView();}});
+ var waiting=all.filter(function(s){return s.kind==='new_client'&&!s.decision;}).length,newCi=all.filter(function(s){return s.kind==='checkin'&&!s.reviewed_at;}).length,newQ=all.filter(function(s){return s.kind==='intake'&&!s.reviewed_at;}).length;
+ show(head('Inbox'),h('div',{cls:'stat'},h('div',null,h('b',{text:String(newCi)}),h('span',{text:'New check-ins'})),h('div',null,h('b',{text:String(newQ)}),h('span',{text:'New questionnaires'})),h('div',null,h('b',{text:String(waiting)}),h('span',{text:'Waiting approval'}))),
+  h('div',{cls:'chips'},chip('status','new','New'),chip('status','done','Reviewed'),chip('status','all','All'),h('span',{style:'width:8px'}),chip('kind','all','All forms'),chip('kind','checkin','Check-ins'),chip('kind','q','Questionnaires')),
+  h('div',{cls:'filters'},h('div',{style:'grid-column:1/3'},csel),from,to),
+  rows.length?h('div',{cls:'list'},rows.map(subItem)):h('div',{cls:'card empty',text:f.status==='new'?'Nothing new. You are all caught up.':'No forms match.'}),
+  h('p',{cls:'muted small',text:'Forms from the last 6 months. Older ones are on your PC.'}));}
+function subItem(s){var sub=[kindTag(s.kind),statusTag(s)];if(s.kind==='checkin'&&s.weight)sub.push(h('span',{cls:'small muted',text:s.weight+' kg'}));
+ return h('a',{cls:'item',href:'#s='+s.id},h('span',{cls:'dot'+(isNew(s)?(s.kind==='new_client'?' wait':' new'):'')}),h('div',{cls:'t'},h('div',{cls:'nm',text:nameOf(s)}),h('div',{cls:'sub'},sub)),h('div',{cls:'dt',text:fmtWhen(s.submitted_at)}));}
+
+// ───────── one form ─────────
+function subView(id){drawTabs('inbox');show(head('Form'),h('p',{cls:'muted',text:'Loading…'}));
+ api('GET','form_submissions?id=eq.'+encodeURIComponent(id)+'&select=id,kind,desktop_id,submitted_at,reviewed_at,decision,decided_at,imported_at,form,files').then(function(r){var s=r[0];if(!s){show(head('Form'),back(),h('div',{cls:'card empty',text:'This form is not in the cloud any more.'}));return;}
+  var ans=(s.form&&s.form.answers)||{};var files=s.files||{};var nm=(s.desktop_id&&clientName(s.desktop_id))||ans.full_name||'Client';
+  var acts=h('div',{cls:'row'});
+  var setRev=function(on){api('PATCH','form_submissions?id=eq.'+s.id,{reviewed_at:on?new Date().toISOString():null}).then(function(){toast(on?'Marked as reviewed':'Marked as new');return loadSubs();}).then(function(){subView(id);}).catch(fail);};
+  var decide=function(d){api('PATCH','form_submissions?id=eq.'+s.id,{decision:d,decided_at:new Date().toISOString(),reviewed_at:new Date().toISOString()}).then(function(){toast(d==='approved'?'Approved — Y2Fit on your PC adds the client at the next sync':'Not added');return loadSubs();}).then(function(){subView(id);}).catch(fail);};
+  if(s.kind==='new_client'&&!s.decision){acts.appendChild(h('button',{cls:'btn main',onclick:function(){decide('approved');},text:'Add as client'}));acts.appendChild(h('button',{cls:'btn bad',onclick:function(){decide('dismissed');},text:'Don’t add'}));}
+  else if(s.kind!=='new_client')acts.appendChild(s.reviewed_at?h('button',{cls:'btn',onclick:function(){setRev(false);},text:'Mark as new'}):h('button',{cls:'btn main',onclick:function(){setRev(true);},text:'Mark reviewed'}));
+  if(s.desktop_id)acts.appendChild(h('a',{cls:'btn',href:'#c='+s.desktop_id,text:'Client history'}));
+  var note=null;if(s.kind==='new_client'&&s.decision==='approved')note=h('p',{cls:'small muted',text:s.decided_at?'Approved '+fmtWhen(s.decided_at)+'. Y2Fit on your PC creates the client profile when it syncs (it checks every minute while open).':''});
+  var ph=[['front','Front'],['side','Side'],['back','Back']].filter(function(p){return typeof files[p[0]]==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(files[p[0]]);});
+  var photos=ph.length?h('div',{cls:'card'},h('h3',{text:'Photos',style:'margin-top:0'}),h('div',{cls:'photos'},ph.map(function(p){return h('figure',null,h('img',{src:files[p[0]],alt:p[1],onclick:function(){var b=h('div',{cls:'big',onclick:function(){b.remove();}},h('img',{src:files[p[0]],alt:p[1]}));document.body.appendChild(b);}}),h('figcaption',{text:p[1]}));}))):null;
+  var secs=s.kind==='checkin'?CFG.checkin:CFG.intake;var used={};var blocks=[];
+  secs.forEach(function(sec){var rows=[];sec.questions.forEach(function(q){used[q.id]=1;var v=fmtVal(q.id,ans[q.id]);if(v)rows.push(h('dt',{text:q.label}),h('dd',{text:v}));});if(rows.length)blocks.push(h('div',{cls:'card'},h('h3',{text:sec.title,style:'margin-top:0'}),h('dl',null,rows)));});
+  var other=[];Object.keys(ans).forEach(function(k){if(used[k])return;var v=fmtVal(k,ans[k]);if(v)other.push(h('dt',{text:LABELS[k]||k.replace(/_/g,' ')}),h('dd',{text:v}));});
+  if(other.length)blocks.push(h('div',{cls:'card'},h('h3',{text:'Other answers',style:'margin-top:0'}),h('dl',null,other)));
+  if(!Object.keys(ans).length)blocks.push(h('div',{cls:'card empty',text:'The answers of this form are only on your PC now.'}));
+  show(head(s.kind==='checkin'?'Check-in':'Questionnaire'),back(),h('h2',{text:nm}),h('div',{cls:'sub',style:'margin:-4px 0 10px'},kindTag(s.kind),statusTag(s),h('span',{cls:'small muted',text:'Sent '+fmtWhen(s.submitted_at)})),acts,note,photos,blocks);
+ }).catch(fail);}
+function back(){return h('button',{cls:'back',onclick:function(){if(history.length>1)history.back();else location.hash='inbox';},text:'‹ Back'});}
+
+// ───────── clients ─────────
+function clientsView(){drawTabs('clients');var q=S.cq.toLowerCase();var last={},newN={};(S.subs||[]).forEach(function(s){if(!s.desktop_id)return;if(s.kind==='checkin'&&!last[s.desktop_id])last[s.desktop_id]=s.submitted_at;if(isNew(s))newN[s.desktop_id]=(newN[s.desktop_id]||0)+1;});
+ var list=(S.clients||[]).filter(function(c){return(S.cs==='all'||c.status!=='archived')&&(!q||c.full_name.toLowerCase().indexOf(q)>=0||(c.phone||'').indexOf(q)>=0);});
+ var search=h('input',{type:'search',placeholder:'Search clients',value:S.cq,oninput:function(){S.cq=this.value;var p=this.selectionStart;clientsView();var i=app.querySelector('input[type=search]');i.focus();try{i.setSelectionRange(p,p);}catch(e){}}});
+ show(head('Clients'),search,h('div',{cls:'chips',style:'margin-top:8px'},h('button',{cls:'chip'+(S.cs==='active'?' on':''),onclick:function(){S.cs='active';clientsView();},text:'Current'}),h('button',{cls:'chip'+(S.cs==='all'?' on':''),onclick:function(){S.cs='all';clientsView();},text:'All'})),
+  list.length?h('div',{cls:'list'},list.map(function(c){return h('a',{cls:'item',href:'#c='+c.desktop_id},h('span',{cls:'dot'+(newN[c.desktop_id]?' new':'')}),h('div',{cls:'t'},h('div',{cls:'nm',text:c.full_name}),h('div',{cls:'sub',text:(c.status==='active'?'':cap(c.status)+' · ')+(last[c.desktop_id]?'Last check-in '+fmtDate(last[c.desktop_id]):'No check-in yet')})),newN[c.desktop_id]?h('span',{cls:'tag ci',text:newN[c.desktop_id]+' new'}):null);})):h('div',{cls:'card empty',text:(S.clients||[]).length?'No client matches.':'Your client list appears here after Y2Fit on your PC syncs.'}));}
+function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
+function clientView(id){drawTabs('clients');var c=(S.clients||[]).filter(function(x){return x.desktop_id===id;})[0];
+ if(!c){show(head('Client'),back(),h('div',{cls:'card empty',text:'Client not found.'}));return;}
+ var hist=(S.subs||[]).filter(function(s){return s.desktop_id===id;});
+ var info=[];var add2=function(l,v){if(v)info.push(h('dt',{text:l}),h('dd',null,v));};
+ add2('Status',cap(c.status||'active'));if(c.phone){var digits=c.phone.replace(/[^0-9]/g,'');add2('Phone',h('span',null,c.phone+'  ',h('a',{href:'https://wa.me/'+digits,target:'_blank',rel:'noopener',style:'color:var(--good)',text:'WhatsApp'})));}
+ add2('Goal',c.goal);add2('Plan ends',c.plan_end?fmtDate(c.plan_end):null);
+ show(head('Client'),back(),h('h2',{text:c.full_name}),info.length?h('div',{cls:'card'},h('dl',null,info)):null,
+  h('div',{cls:'card'},h('h3',{text:'Links for this client',style:'margin-top:0'}),linkRow('Check-in link',c,'checkin'),linkRow('Questionnaire link',c,'intake')),
+  h('h3',{text:'History (last 6 months)'}),hist.length?h('div',{cls:'list'},hist.map(subItem)):h('div',{cls:'card empty',text:'No forms in the last 6 months.'}));}
+function linkRow(label,c,kind){var url=kind==='checkin'?c.checkin_url:c.intake_url;var box=h('div',{style:'margin:6px 0 12px'});
+ var draw=function(u){box.textContent='';add(box,[h('div',{cls:'small',style:'font-weight:600',text:label}),u?[h('div',{cls:'linkbox',text:u}),shareBtns(u,c.full_name,kind)]:h('button',{cls:'btn',onclick:function(){makeLink(kind,c.desktop_id,null).then(function(u2){if(kind==='checkin')c.checkin_url=u2;else c.intake_url=u2;api('PATCH','dash_clients?desktop_id=eq.'+c.desktop_id,kind==='checkin'?{checkin_url:u2}:{intake_url:u2}).catch(function(){});draw(u2);copy(u2);}).catch(fail);},text:'Make link'})]);};
+ draw(url);return box;}
+function shareBtns(u,name,kind){var first=String(name||'').trim().split(/\s+/)[0]||'';var msg=(first?'Hi '+first+', ':'Hi, ')+(kind==='checkin'?'here is your check-in form: ':'please fill in this questionnaire: ')+u;
+ return h('div',{cls:'row'},h('button',{cls:'btn',onclick:function(){copy(u);},text:'Copy link'}),h('a',{cls:'btn',href:'https://wa.me/?text='+encodeURIComponent(msg),target:'_blank',rel:'noopener',text:'Send on WhatsApp'}));}
+function copy(t){var ok=function(){toast('Link copied');};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fallbackCopy(t);ok();});else{fallbackCopy(t);ok();}}
+function fallbackCopy(t){var a=h('textarea',{style:'position:fixed;top:-100px'});a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+
+// ───────── links ─────────
+function rnd(){var b=new Uint8Array(24);crypto.getRandomValues(b);var s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2);}).join('');});}
+function makeLink(kind,clientId,note){var t=rnd();return sha(t).then(function(hs){return api('POST','form_links',{token_hash:hs,desktop_id:clientId,kind:kind==='new'?'new_client':kind,dash_token:t,note:note||null},'return=minimal');}).then(function(){return BASE+(kind==='checkin'?'checkin.html':'')+'#t='+t;});}
+function linksView(){drawTabs('links');var note=h('input',{placeholder:'Who is it for? (optional, e.g. Sara from Instagram)',maxlength:'120'});var out=h('div');
+ var list=h('div',null,h('p',{cls:'muted small',text:'Loading…'}));
+ show(head('Links'),h('div',{cls:'card'},h('h3',{text:'New client questionnaire',style:'margin-top:0'}),h('p',{cls:'small muted',text:'For someone who is not a client yet. When they send it, you approve and Y2Fit adds the client.'}),note,h('div',{style:'height:8px'}),
+  h('button',{cls:'btn main full',onclick:function(){var b=this;b.disabled=true;makeLink('new',null,note.value.trim()).then(function(u){out.textContent='';add(out,[h('div',{cls:'linkbox',text:u}),shareBtns(u,'','intake')]);copy(u);note.value='';drawLinks(list);}).catch(fail).finally(function(){b.disabled=false;});},text:'Make link & copy'}),out),
+  h('p',{cls:'small muted',text:'Check-in and questionnaire links for existing clients are on each client’s page.'}),h('h3',{text:'Recent new-client links'}),list);drawLinks(list);}
+function drawLinks(box){api('GET','form_links?kind=eq.new_client&select=created_at,note,submissions,revoked_at,dash_token&order=created_at.desc&limit=25').then(function(r){box.textContent='';
+ if(!r.length){box.appendChild(h('div',{cls:'card empty',text:'No links yet.'}));return;}
+ box.appendChild(h('div',{cls:'list'},r.map(function(l){var u=l.dash_token?BASE+'#t='+l.dash_token:null;return h('div',{cls:'item',style:'cursor:default'},h('div',{cls:'t'},h('div',{cls:'nm',text:l.note||'New client link'}),h('div',{cls:'sub',text:fmtDate(l.created_at)+' · '+(l.revoked_at?'Switched off':l.submissions?'Used':'Waiting')+(u?'':' · made on PC')})),u&&!l.submissions&&!l.revoked_at?h('button',{cls:'btn',style:'padding:7px 10px;font-size:13px',onclick:function(){copy(u);},text:'Copy'}):null);})));}).catch(fail);}
+
+// ───────── notifications ─────────
+function b64u(s){var p='='.repeat((4-s.length%4)%4);var r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+function fn(body){return token().then(function(t){return raw('POST','/functions/v1/form-notify',body,t);});}
+function isIos(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function standalone(){return window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);}
+function swReg(){return navigator.serviceWorker.register('coach-sw.js').then(function(){return navigator.serviceWorker.ready;});}
+function alertsView(){drawTabs('alerts');var box=h('div',{cls:'card'},h('p',{cls:'muted',text:'Checking…'}));show(head('Alerts'),box);
+ var supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+ var put=function(){box.textContent='';for(var i=0;i<arguments.length;i++)add(box,arguments[i]);};
+ if(!supported){if(isIos()&&!standalone())put(h('h3',{text:'Get notifications on iPhone',style:'margin-top:0'}),h('ol',{style:'padding-left:20px;margin:6px 0'},h('li',{text:'Tap the Share button in Safari.'}),h('li',{text:'Tap “Add to Home Screen”, then Add.'}),h('li',{text:'Open Y2Fit Coach from your Home Screen, sign in, and come back to Alerts.'})));
+  else put(h('p',{text:'This browser cannot show notifications. On iPhone use Safari (iOS 16.4 or newer); on Android use Chrome.'}));return;}
+ swReg().then(function(reg){return reg.pushManager.getSubscription().then(function(sub){
+  if(sub&&Notification.permission==='granted'){put(h('h3',{text:'Notifications are on',style:'margin-top:0;color:var(--good)'}),h('p',{cls:'small muted',text:'You get one for every new check-in and questionnaire on this device.'}),
+   h('div',{cls:'row'},h('button',{cls:'btn',onclick:function(){fn({action:'test'}).then(function(r){toast(r&&r.sent?'Test sent':'No test sent — try turning notifications off and on');}).catch(fail);},text:'Send a test'}),
+    h('button',{cls:'btn bad',onclick:function(){var ep=sub.endpoint;sub.unsubscribe().then(function(){return api('DELETE','push_subscriptions?endpoint=eq.'+encodeURIComponent(ep));}).then(function(){toast('Notifications off');alertsView();}).catch(fail);},text:'Turn off'})));return;}
+  if(Notification.permission==='denied'){put(h('p',{text:'Notifications are blocked for this page. Allow them in your phone or browser settings, then come back.'}));return;}
+  put(h('h3',{text:'Phone notifications',style:'margin-top:0'}),h('p',{cls:'small muted',text:'Get a notification on this device whenever a client sends a check-in or a questionnaire.'}),
+   h('button',{cls:'btn main full',onclick:function(){var b=this;b.disabled=true;Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('Notifications were not allowed.');return fn({action:'key'});})
+    .then(function(k){if(!k||!k.publicKey)throw new Error('The notification service is not set up yet.');return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});})
+    .then(function(s){var j=s.toJSON();return api('POST','push_subscriptions',{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,device:(isIos()?'iPhone':/android/i.test(navigator.userAgent)?'Android':'Computer')},'resolution=merge-duplicates,return=minimal');})
+    .then(function(){return fn({action:'test'});}).then(function(){toast('Notifications on');alertsView();}).catch(function(e){b.disabled=false;fail(e);});},text:'Turn on notifications'}),
+   isIos()&&!standalone()?h('p',{cls:'small muted',text:'On iPhone: first add this page to your Home Screen (Share → Add to Home Screen) and open it from there.'}):null);});}).catch(fail);}
+
+// ───────── website applications (SQL 013) ─────────
+var ST={new:['New','q'],awaiting_payment:['Waiting for payment','q'],payment_review:['Payment to check','ci'],payment_confirmed:['Payment confirmed','ok'],plans_pending:['Plans pending','ok'],active:['Active client','ok'],rejected:['Rejected','no'],cancelled:['Cancelled','no']};
+function appTag(s){var x=ST[s]||[s,''];return h('span',{cls:'tag '+x[1],text:x[0]});}
+function appIsNew(a){return a.status==='new'||a.status==='payment_review';}
+function loadApps(){return api('GET','site_applications?select=id,ref,status,full_name,whatsapp,package,amount,currency,source,created_at,proof_at&order=created_at.desc&limit=500').then(function(r){S.apps=r;S.site=true;return r;},function(e){if(e&&e.status&&e.status!==401){S.site=false;S.apps=[];return [];}throw e;});}
+function needSite(title){return [head(title),h('div',{cls:'card'},h('p',{text:'The website part of the cloud is not installed yet.'}),h('p',{cls:'small muted',text:'Run 013_public_site.sql in Supabase → SQL Editor, then reload this page.'}))];}
+function appsView(){drawTabs('apps');if(S.site===false){show(needSite('Applications'));return;}var f=S.af||'open';var all=S.apps||[];
+ var groups={open:['new','awaiting_payment','payment_review'],paid:['payment_confirmed','plans_pending','active'],closed:['rejected','cancelled']};
+ var rows=all.filter(function(a){return f==='all'||groups[f].indexOf(a.status)>=0;});
+ var chip=function(v,l){return h('button',{cls:'chip'+(f===v?' on':''),onclick:function(){S.af=v;appsView();},text:l});};
+ var c=function(st){return all.filter(function(a){return st.indexOf(a.status)>=0;}).length;};
+ show(head('Applications'),h('div',{cls:'stat'},h('div',null,h('b',{text:String(c(['new']))}),h('span',{text:'New'})),h('div',null,h('b',{text:String(c(['payment_review']))}),h('span',{text:'Payments to check'})),h('div',null,h('b',{text:String(c(['awaiting_payment']))}),h('span',{text:'Waiting payment'}))),
+  h('div',{cls:'chips'},chip('open','Open'),chip('paid','Paid'),chip('closed','Closed'),chip('all','All')),
+  rows.length?h('div',{cls:'list'},rows.map(function(a){return h('a',{cls:'item',href:'#a='+a.id},h('span',{cls:'dot'+(appIsNew(a)?' new':'')}),h('div',{cls:'t'},h('div',{cls:'nm',text:a.full_name}),h('div',{cls:'sub'},appTag(a.status),h('span',{cls:'small muted',text:a.ref+(a.package?' · '+a.package.name_en:'')}))),h('div',{cls:'dt',text:fmtWhen(a.created_at)}));})):h('div',{cls:'card empty',text:'No applications here.'}));}
+function appView(id){drawTabs('apps');show(head('Application'),h('p',{cls:'muted',text:'Loading…'}));
+ api('GET','site_applications?id=eq.'+encodeURIComponent(id)+'&select=*').then(function(r){var a=r[0];if(!a){show(head('Application'),back(),h('div',{cls:'card empty',text:'Not found.'}));return;}
+  var set=function(patch,msg){patch.updated_at=new Date().toISOString();api('PATCH','site_applications?id=eq.'+a.id,patch).then(function(){toast(msg);return loadApps();}).then(function(){appView(id);}).catch(fail);};
+  var note=h('textarea',{rows:'2',maxlength:'1000',placeholder:'Private note (only you see it)'});note.value=a.coach_note||'';
+  var acts=h('div',{cls:'row'});var addB=function(l,cls,fn){acts.appendChild(h('button',{cls:'btn '+cls,onclick:fn,text:l}));};
+  if(a.status==='payment_review'||a.status==='awaiting_payment'||a.status==='new'){if(a.amount!=null)addB('Confirm payment','main',function(){set({status:'payment_confirmed',decided_at:new Date().toISOString()},'Payment confirmed');});
+   if(a.status==='payment_review')addB('Payment not received','bad',function(){set({status:'awaiting_payment',coach_note:note.value.trim()||a.coach_note},'Back to waiting for payment');});
+   addB('Reject','bad',function(){if(this.getAttribute('data-sure')){set({status:'rejected',decided_at:new Date().toISOString()},'Application rejected');}else{this.setAttribute('data-sure','1');this.textContent='Tap again to reject';}});}
+  else if(a.status==='payment_confirmed'||a.status==='plans_pending')addB('Cancel','bad',function(){if(this.getAttribute('data-sure')){set({status:'cancelled'},'Cancelled');}else{this.setAttribute('data-sure','1');this.textContent='Tap again to cancel';}});
+  var first=String(a.full_name||'').split(' ')[0];var wa='https://wa.me/'+String(a.whatsapp).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hi '+first+', this is Y2 Fitness about your application '+a.ref+'.');
+  var info=[];var kv=function(l,v){if(v!=null&&v!=='')info.push(h('dt',{text:l}),h('dd',null,v));};
+  kv('Reference',a.ref);kv('Status',appTag(a.status));kv('WhatsApp',h('span',null,a.whatsapp+'  ',h('a',{href:wa,target:'_blank',rel:'noopener',style:'color:var(--good)',text:'Message'})));kv('Email',a.email);
+  kv('Package',a.package?a.package.name_en+' · '+a.package.months+' month'+(a.package.months===1?'':'s'):'Not chosen yet');if(a.amount!=null)kv('Amount',String(a.amount)+' '+(a.currency||''));kv('Payment method',a.payment_method?a.payment_method.name_en:null);
+  kv('Language',a.lang==='ar'?'Arabic':'English');kv('Came from',a.source);kv('Sent',fmtWhen(a.created_at));
+  var proof=null;if(a.proof&&/^data:image\/jpeg;base64,/.test(a.proof))proof=h('div',{cls:'card'},h('h3',{text:'Payment screenshot',style:'margin-top:0'}),a.proof_ref?h('p',{cls:'small',text:'Reference: '+a.proof_ref}):null,h('img',{src:a.proof,alt:'Payment',style:'max-width:100%;border-radius:10px;cursor:zoom-in',onclick:function(){var b=h('div',{cls:'big',onclick:function(){b.remove();}},h('img',{src:a.proof,alt:''}));document.body.appendChild(b);}}),h('p',{cls:'small muted',text:'Sent '+fmtWhen(a.proof_at)+'. Check it in your bank or wallet app before confirming.'}));
+  var ans=a.answers||{};var used={full_name:1,whatsapp:1,phone:1,email:1};var blocks=[];
+  CFG.intake.forEach(function(sec){var rows=[];sec.questions.forEach(function(q){used[q.id]=1;var v=fmtVal(q.id,ans[q.id]);if(v)rows.push(h('dt',{text:q.label}),h('dd',{text:v}));});if(rows.length)blocks.push(h('div',{cls:'card'},h('h3',{text:sec.title,style:'margin-top:0'}),h('dl',null,rows)));});
+  var other=[];Object.keys(ans).forEach(function(k){if(used[k])return;var v=fmtVal(k,ans[k]);if(v)other.push(h('dt',{text:LABELS[k]||k.replace(/_/g,' ')}),h('dd',{text:v}));});if(other.length)blocks.push(h('div',{cls:'card'},h('h3',{text:'Other answers',style:'margin-top:0'}),h('dl',null,other)));
+  show(head('Application'),back(),h('h2',{text:a.full_name}),acts,h('div',{cls:'card'},h('dl',null,info)),proof,
+   h('div',{cls:'card'},h('h3',{text:'Note',style:'margin-top:0'}),note,h('div',{style:'height:8px'}),h('button',{cls:'btn',onclick:function(){set({coach_note:note.value.trim()||null},'Note saved');},text:'Save note'})),blocks,
+   h('p',{cls:'small muted',text:'Confirming a payment never happens by itself. Y2Fit on your PC adds paid clients in a later update.'}));
+ }).catch(fail);}
+
+// ───────── website content (SQL 013) ─────────
+var SITE_URL=BASE.replace(/y2fit-questionnaire\/$/,'y2fitness/');
+function siteView(){drawTabs('website');if(S.site===false){show(needSite('Website'));return;}
+ var it=function(href,title,sub){return h('a',{cls:'item',href:href},h('div',{cls:'t'},h('div',{cls:'nm',text:title}),h('div',{cls:'sub',text:sub})),h('span',{cls:'muted',text:'›'}));};
+ show(head('Website'),h('div',{cls:'card'},h('div',{cls:'small muted',text:'Your public website'}),h('div',{cls:'linkbox',text:SITE_URL}),h('div',{cls:'row'},h('button',{cls:'btn',onclick:function(){copy(SITE_URL);},text:'Copy link'}),h('a',{cls:'btn',href:SITE_URL,target:'_blank',rel:'noopener',text:'Open website'})),h('p',{cls:'small muted',text:'Tip: add ?src=instagram or ?src=tiktok to the link in each bio to see where applications come from.'})),
+  h('div',{cls:'list'},it('#w=packages','Packages & prices','Names, prices, offers, benefits, comparison'),it('#w=methods','Payment methods','InstaPay, Vodafone Cash, bank, QR codes'),it('#w=transformations','Transformations','Before & after photos, feedback'),it('#w=contact','Contact & social','WhatsApp, Instagram, TikTok, YouTube, about you')),
+  h('p',{cls:'small muted',text:'Changes show on the website at once — nothing to publish.'}));}
+function field(label,input,hint){return h('div',null,h('label',{text:label}),input,hint?h('div',{cls:'small muted',style:'margin-top:4px',text:hint}):null);}
+function inp(v,attrs){var e=h('input',attrs||{});e.value=v==null?'':String(v);return e;}
+function area(v,rows){var e=h('textarea',{rows:String(rows||3)});e.value=v==null?'':String(v);return e;}
+function toggle(label,on){var c=h('input',{type:'checkbox',style:'width:auto;margin-right:8px'});c.checked=!!on;return {el:h('label',{style:'display:flex;align-items:center;color:var(--text);font-size:15px;margin:12px 0 0'},c,label),get:function(){return c.checked;}};}
+function numOrNull(s){s=String(s).trim().replace(',','.');return s===''?null:Number(s);}
+function linesToPairs(t){return String(t).split('\n').map(function(l){var p=l.split('|');return {en:(p[0]||'').trim(),ar:(p[1]||'').trim()||null};}).filter(function(x){return x.en;});}
+function pairsToLines(a){return (a||[]).map(function(x){return x.en+(x.ar?' | '+x.ar:'');}).join('\n');}
+function moveRow(table,rows,i,d,after){var j=i+d;if(j<0||j>=rows.length)return;var a=rows[i],b=rows[j];Promise.all([api('PATCH',table+'?id=eq.'+a.id,{sort:j}),api('PATCH',table+'?id=eq.'+b.id,{sort:i})].concat(rows.map(function(r,k){return k===i||k===j||r.sort===k?null:api('PATCH',table+'?id=eq.'+r.id,{sort:k});}).filter(Boolean))).then(after).catch(fail);}
+
+function packagesView(){drawTabs('website');show(head('Packages'),backTo('#website'),h('p',{cls:'muted',text:'Loading…'}));
+ api('GET','site_packages?select=*&order=archived.asc,sort.asc,months.asc').then(function(rows){var live=rows.filter(function(p){return !p.archived;}),arch=rows.filter(function(p){return p.archived;});
+  var item=function(p,i,list){return h('div',{cls:'item',style:'cursor:default'},h('div',{cls:'t',onclick:function(){location.hash='#p='+p.id;},style:'cursor:pointer'},h('div',{cls:'nm',text:p.name_en}),h('div',{cls:'sub'},h('span',{cls:'tag '+(p.active?'ok':'no'),text:p.active?'On website':'Hidden'}),h('span',{cls:'small muted',text:p.months+' mo · '+p.price+' '+p.currency+(p.badge?' · '+p.badge.replace('_',' '):'')}))),
+   p.archived?null:h('div',{cls:'row',style:'flex:0 0 auto'},h('button',{cls:'btn',style:'padding:6px 9px',onclick:function(){moveRow('site_packages',list,i,-1,packagesView);},text:'↑'}),h('button',{cls:'btn',style:'padding:6px 9px',onclick:function(){moveRow('site_packages',list,i,1,packagesView);},text:'↓'})));};
+  show(head('Packages'),backTo('#website'),h('button',{cls:'btn main full',onclick:function(){location.hash='#p=new';},text:'+ Add package'}),h('div',{style:'height:10px'}),
+   live.length?h('div',{cls:'list'},live.map(function(p,i){return item(p,i,live);})):h('div',{cls:'card empty',text:'No packages yet. The website says “packages are being updated” until you add one.'}),
+   arch.length?[h('h3',{text:'Archived'}),h('div',{cls:'list'},arch.map(function(p,i){return item(p,i,arch);}))]:null,
+   h('p',{cls:'small muted',text:'A price change never changes applications already sent or payments already confirmed.'}));}).catch(fail);}
+function packageEdit(id){drawTabs('website');var go=function(p){p=p||{name_en:'',months:1,price:'',currency:'EGP',features:[],active:false,sort:99};
+  var f={name_en:inp(p.name_en,{maxlength:'80'}),name_ar:inp(p.name_ar,{maxlength:'80',dir:'rtl'}),months:inp(p.months,{inputmode:'numeric'}),price:inp(p.price,{inputmode:'decimal'}),old_price:inp(p.old_price,{inputmode:'decimal'}),currency:inp(p.currency||'EGP',{maxlength:'3'}),offer_ends:inp(p.offer_ends,{type:'date'}),desc_en:area(p.desc_en,2),desc_ar:area(p.desc_ar,2),features:area(pairsToLines(p.features),5),checkins:inp(p.checkins,{maxlength:'60',placeholder:'e.g. Weekly'})};
+  f.desc_ar.setAttribute('dir','rtl');
+  var badge=h('select',null,[['','None'],['popular','Most popular'],['recommended','Recommended'],['best_value','Best value']].map(function(o){var e=h('option',{value:o[0],text:o[1]});if((p.badge||'')===o[0])e.selected=true;return e;}));
+  var active=toggle('Show on the website',p.active);var err=h('p',{cls:'err small'});
+  var save=function(extra,msg){var body={name_en:f.name_en.value.trim(),name_ar:f.name_ar.value.trim()||null,months:Math.round(Number(f.months.value)),price:numOrNull(f.price.value),old_price:numOrNull(f.old_price.value),currency:f.currency.value.trim().toUpperCase()||'EGP',offer_ends:f.offer_ends.value||null,desc_en:f.desc_en.value.trim()||null,desc_ar:f.desc_ar.value.trim()||null,features:linesToPairs(f.features.value),badge:badge.value||null,checkins:f.checkins.value.trim()||null,active:active.get(),updated_at:new Date().toISOString()};
+   for(var k in extra)body[k]=extra[k];
+   if(!body.name_en||!(body.months>=1)||body.price==null||isNaN(body.price)){err.textContent='Fill in the name, months and price.';return;}
+   (p.id&&!extra.copy?api('PATCH','site_packages?id=eq.'+p.id,body):(delete body.copy,api('POST','site_packages',body,'return=minimal'))).then(function(){toast(msg||'Saved');location.hash='#w=packages';}).catch(function(e){err.textContent=e.message;});};
+  show(head(p.id?'Edit package':'New package'),backTo('#w=packages'),h('div',{cls:'card'},field('Name (English)',f.name_en),field('Name (Arabic, optional)',f.name_ar),h('div',{cls:'filters'},field('Months',f.months),field('Currency',f.currency)),h('div',{cls:'filters'},field('Price',f.price),field('Old price (optional)',f.old_price,'Shown crossed out with the % saved.')),
+   field('Offer ends (optional)',f.offer_ends,'After this date the old price is no longer shown.'),field('Badge',badge),field('Check-ins (optional)',f.checkins),field('Description (English)',f.desc_en),field('Description (Arabic)',f.desc_ar),field('Benefits — one per line',f.features,'Write “English | Arabic”, e.g. Weekly check-ins | متابعة أسبوعية. Same wording in two packages = one row in the comparison table.'),active.el),
+   h('div',{cls:'row'},h('button',{cls:'btn main',onclick:function(){save({},'Package saved');},text:'Save'}),p.id?h('button',{cls:'btn',onclick:function(){save({copy:true,name_en:f.name_en.value.trim()+' (copy)',active:false},'Copy made (hidden)');},text:'Duplicate'}):null,
+    p.id?h('button',{cls:'btn bad',onclick:function(){api('PATCH','site_packages?id=eq.'+p.id,{archived:!p.archived,active:false}).then(function(){toast(p.archived?'Restored':'Archived');location.hash='#w=packages';}).catch(fail);},text:p.archived?'Restore':'Archive'}):null),err);};
+ if(id==='new')go(null);else api('GET','site_packages?id=eq.'+encodeURIComponent(id)+'&select=*').then(function(r){go(r[0]);}).catch(fail);}
+
+function methodsView(){drawTabs('website');api('GET','site_payment_methods?select=*&order=sort.asc,name_en.asc').then(function(rows){
+ show(head('Payment methods'),backTo('#website'),h('button',{cls:'btn main full',onclick:function(){location.hash='#m=new';},text:'+ Add payment method'}),h('div',{style:'height:10px'}),
+  rows.length?h('div',{cls:'list'},rows.map(function(m,i){return h('div',{cls:'item',style:'cursor:default'},h('div',{cls:'t',style:'cursor:pointer',onclick:function(){location.hash='#m='+m.id;}},h('div',{cls:'nm',text:m.name_en}),h('div',{cls:'sub'},h('span',{cls:'tag '+(m.active?'ok':'no'),text:m.active?'On':'Off'}),h('span',{cls:'small muted',text:(m.account||'')}))),h('div',{cls:'row',style:'flex:0 0 auto'},h('button',{cls:'btn',style:'padding:6px 9px',onclick:function(){moveRow('site_payment_methods',rows,i,-1,methodsView);},text:'↑'}),h('button',{cls:'btn',style:'padding:6px 9px',onclick:function(){moveRow('site_payment_methods',rows,i,1,methodsView);},text:'↓'})));})):h('div',{cls:'card empty',text:'No payment methods yet.'}),
+  h('p',{cls:'small muted',text:'Clients see these details only after choosing a package. Never put passwords or PINs here.'}));}).catch(fail);}
+function methodEdit(id){drawTabs('website');var go=function(m){m=m||{name_en:'',currencies:['EGP'],active:false,sort:99};
+  var f={name_en:inp(m.name_en,{maxlength:'60',placeholder:'e.g. InstaPay'}),name_ar:inp(m.name_ar,{maxlength:'60',dir:'rtl'}),account_name:inp(m.account_name,{maxlength:'120'}),account:inp(m.account,{maxlength:'200',placeholder:'Number, IBAN or InstaPay address'}),steps_en:area(m.steps_en,4),steps_ar:area(m.steps_ar,4),currencies:inp((m.currencies||[]).join(', '),{placeholder:'EGP, USD'})};f.steps_ar.setAttribute('dir','rtl');
+  var qr=m.qr_url||null;var qrBox=h('div');var drawQr=function(){qrBox.textContent='';if(qr)add(qrBox,[h('img',{src:qr,alt:'QR',style:'max-width:160px;border-radius:8px;background:#fff;margin:6px 0'}),h('button',{cls:'btn bad',style:'padding:6px 10px',onclick:function(){qr=null;drawQr();},text:'Remove QR'})]);};drawQr();
+  var up=uploader(function(url){qr=url;drawQr();},false);var active=toggle('Show on the website',m.active);var err=h('p',{cls:'err small'});
+  show(head(m.id?'Edit payment method':'New payment method'),backTo('#w=methods'),h('div',{cls:'card'},field('Name (English)',f.name_en),field('Name (Arabic, optional)',f.name_ar),field('Recipient name',f.account_name),field('Account / number',f.account),field('Instructions (English)',f.steps_en),field('Instructions (Arabic)',f.steps_ar),field('Currencies',f.currencies),h('label',{text:'QR code (optional)'}),qrBox,up,active.el),
+   h('div',{cls:'row'},h('button',{cls:'btn main',onclick:function(){var body={name_en:f.name_en.value.trim(),name_ar:f.name_ar.value.trim()||null,account_name:f.account_name.value.trim()||null,account:f.account.value.trim()||null,steps_en:f.steps_en.value.trim()||null,steps_ar:f.steps_ar.value.trim()||null,currencies:f.currencies.value.split(',').map(function(x){return x.trim().toUpperCase();}).filter(function(x){return /^[A-Z]{3}$/.test(x);}),qr_url:qr,active:active.get(),updated_at:new Date().toISOString()};
+    if(!body.name_en){err.textContent='Give it a name.';return;}(m.id?api('PATCH','site_payment_methods?id=eq.'+m.id,body):api('POST','site_payment_methods',body,'return=minimal')).then(function(){toast('Saved');location.hash='#w=methods';}).catch(function(e){err.textContent=e.message;});},text:'Save'}),
+    m.id?h('button',{cls:'btn bad',onclick:function(){if(this.getAttribute('data-sure')){api('DELETE','site_payment_methods?id=eq.'+m.id).then(function(){toast('Deleted');location.hash='#w=methods';}).catch(fail);}else{this.setAttribute('data-sure','1');this.textContent='Tap again to delete';}},text:'Delete'}):null),err);};
+ if(id==='new')go(null);else api('GET','site_payment_methods?id=eq.'+encodeURIComponent(id)+'&select=*').then(function(r){go(r[0]);}).catch(fail);}
+
+// Pictures: made smaller on the phone, then saved in the public "site" folder of the cloud.
+function shrinkImg(f,max){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var img=new Image();img.onerror=function(){rej(new Error('This file is not a picture.'));};img.onload=function(){var s=Math.min(1,(max||1600)/Math.max(img.width,img.height));var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){b?res(b):rej(new Error('Could not read the picture.'));},'image/jpeg',0.85);};img.src=r.result;};r.readAsDataURL(f);});}
+function uploadBlob(b){var name='w/'+Date.now().toString(36)+'-'+rnd().slice(0,10)+'.jpg';return token().then(function(tk){return fetch(CFG.url+'/storage/v1/object/site/'+name,{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+tk,'Content-Type':'image/jpeg','x-upsert':'false'},body:b});}).then(function(r){if(!r.ok)return r.text().then(function(x){throw new Error('Upload failed ('+r.status+'). '+x.slice(0,120));});return CFG.url+'/storage/v1/object/public/site/'+name;});}
+function uploader(onUrl,multi){var msg=h('span',{cls:'small muted'});var fi=h('input',{type:'file',accept:'image/*',style:'display:none',multiple:multi?true:null,onchange:function(){var files=Array.prototype.slice.call(this.files||[]);this.value='';if(!files.length)return;msg.textContent='Uploading…';
+  files.reduce(function(p,f){return p.then(function(){return shrinkImg(f,1600).then(uploadBlob).then(onUrl);});},Promise.resolve()).then(function(){msg.textContent='';}).catch(function(e){msg.textContent=e.message;});}});
+ return h('div',{class:'row',style:'margin:8px 0'},h('button',{cls:'btn',onclick:function(){fi.click();},text:multi?'+ Add photos':'Upload picture'}),fi,msg);}
+
+function transView(){drawTabs('website');api('GET','site_transformations?select=*&order=kind.desc,featured.desc,sort.asc,created_at.asc').then(function(rows){
+ show(head('Transformations'),backTo('#website'),h('button',{cls:'btn main full',onclick:function(){location.hash='#t=new';},text:'+ Add transformation'}),h('div',{style:'height:10px'}),
+  rows.length?h('div',{cls:'list'},rows.map(function(x,i){var th=(x.images||[])[0];return h('div',{cls:'item',style:'cursor:default'},th?h('img',{src:th.url,alt:'',style:'width:46px;height:58px;object-fit:cover;border-radius:8px'}):null,h('div',{cls:'t',style:'cursor:pointer',onclick:function(){location.hash='#t='+x.id;}},h('div',{cls:'nm',text:x.kind==='coach'?'Your own transformation':((x.show_name&&x.client_name)||x.client_name||'Client '+(i+1))}),h('div',{cls:'sub'},h('span',{cls:'tag '+(x.published?'ok':'no'),text:x.published?'Published':'Hidden'}),x.featured?h('span',{cls:'tag q',text:'Featured'}):null,h('span',{cls:'small muted',text:(x.images||[]).length+' photo'+((x.images||[]).length===1?'':'s')}))),
+   h('div',{cls:'row',style:'flex:0 0 auto'},h('button',{cls:'btn',style:'padding:6px 9px',onclick:function(){moveRow('site_transformations',rows,i,-1,transView);},text:'↑'}),h('button',{cls:'btn',style:'padding:6px 9px',onclick:function(){moveRow('site_transformations',rows,i,1,transView);},text:'↓'})));})):h('div',{cls:'card empty',text:'No transformations yet.'}));}).catch(fail);}
+function transEdit(id){drawTabs('website');var go=function(x){x=x||{kind:'client',images:[],sort:99};var imgs=(x.images||[]).slice();
+  var f={client_name:inp(x.client_name,{maxlength:'80'}),duration:inp(x.duration,{maxlength:'60',placeholder:'e.g. 12 weeks'}),start_weight:inp(x.start_weight,{inputmode:'decimal'}),current_weight:inp(x.current_weight,{inputmode:'decimal'}),feedback_en:area(x.feedback_en,3),feedback_ar:area(x.feedback_ar,3)};f.feedback_ar.setAttribute('dir','rtl');
+  var kind=h('select',null,[['client','Client result'],['coach','My own transformation (About the coach)']].map(function(o){var e=h('option',{value:o[0],text:o[1]});if(x.kind===o[0])e.selected=true;return e;}));
+  var grid=h('div',{cls:'photos'});var drawImgs=function(){grid.textContent='';imgs.forEach(function(im,i){var sel=h('select',{onchange:function(){im.label=this.value||null;}},[['','No label'],['before','Before'],['after','After']].map(function(o){var e=h('option',{value:o[0],text:o[1]});if((im.label||'')===o[0])e.selected=true;return e;}));
+   grid.appendChild(h('figure',null,h('img',{src:im.url,alt:''}),sel,h('div',{cls:'row',style:'margin-top:4px;gap:4px'},h('button',{cls:'btn',style:'padding:4px 8px',onclick:function(){if(i>0){imgs.splice(i-1,0,imgs.splice(i,1)[0]);drawImgs();}},text:'‹'}),h('button',{cls:'btn bad',style:'padding:4px 8px',onclick:function(){imgs.splice(i,1);drawImgs();},text:'✕'}),h('button',{cls:'btn',style:'padding:4px 8px',onclick:function(){if(i<imgs.length-1){imgs.splice(i+1,0,imgs.splice(i,1)[0]);drawImgs();}},text:'›'}))));});};drawImgs();
+  var up=uploader(function(url){if(imgs.length>=8)return;imgs.push({url:url,label:imgs.length===0?'before':imgs.length===1?'after':null});drawImgs();},true);
+  var showName=toggle('Show the name on the website',x.show_name),blur=toggle('Blur the face area (top of each photo)',x.blur_faces),consent=toggle('I have this person’s permission to publish these photos and words',x.consent),pub=toggle('Published on the website',x.published),feat=toggle('Featured (shown first)',x.featured);
+  var err=h('p',{cls:'err small'});
+  show(head(x.id?'Edit transformation':'New transformation'),backTo('#w=transformations'),h('div',{cls:'card'},field('Type',kind),h('label',{text:'Photos (up to 8; several angles of the same person are fine)'}),grid,up,
+   field('Client name (optional)',f.client_name),showName.el,h('div',{cls:'filters'},field('Start weight kg',f.start_weight),field('Current weight kg',f.current_weight)),field('Duration (optional)',f.duration),field('Client feedback (English)',f.feedback_en),field('Client feedback (Arabic)',f.feedback_ar),blur.el,consent.el,pub.el,feat.el),
+   h('div',{cls:'row'},h('button',{cls:'btn main',onclick:function(){var body={kind:kind.value,images:imgs.map(function(im){return {url:im.url,label:im.label||null};}),client_name:f.client_name.value.trim()||null,show_name:showName.get(),duration:f.duration.value.trim()||null,start_weight:numOrNull(f.start_weight.value),current_weight:numOrNull(f.current_weight.value),feedback_en:f.feedback_en.value.trim()||null,feedback_ar:f.feedback_ar.value.trim()||null,blur_faces:blur.get(),consent:consent.get(),published:pub.get(),featured:feat.get(),updated_at:new Date().toISOString()};
+    if(body.published&&!body.consent){err.textContent='Tick the permission box before publishing.';return;}if(body.published&&!body.images.length){err.textContent='Add at least one photo before publishing.';return;}
+    (x.id?api('PATCH','site_transformations?id=eq.'+x.id,body):api('POST','site_transformations',body,'return=minimal')).then(function(){toast('Saved');location.hash='#w=transformations';}).catch(function(e){err.textContent=e.message;});},text:'Save'}),
+    x.id?h('button',{cls:'btn bad',onclick:function(){if(this.getAttribute('data-sure')){api('DELETE','site_transformations?id=eq.'+x.id).then(function(){toast('Deleted');location.hash='#w=transformations';}).catch(fail);}else{this.setAttribute('data-sure','1');this.textContent='Tap again to delete';}},text:'Delete'}):null),err);};
+ if(id==='new')go(null);else api('GET','site_transformations?id=eq.'+encodeURIComponent(id)+'&select=*').then(function(r){go(r[0]);}).catch(fail);}
+
+function contactEdit(){drawTabs('website');api('GET','site_settings?id=eq.1&select=data').then(function(r){var d=(r[0]&&r[0].data)||{};var so=d.social||{};
+ var f={coach_name:inp(d.coach_name,{maxlength:'80'}),whatsapp:inp(d.whatsapp,{placeholder:'+201…',inputmode:'tel'}),wa_en:area(d.wa_message_en,2),wa_ar:area(d.wa_message_ar,2),instagram:inp(so.instagram,{placeholder:'https://www.instagram.com/…'}),tiktok:inp(so.tiktok,{placeholder:'https://www.tiktok.com/@…'}),youtube:inp(so.youtube,{placeholder:'https://www.youtube.com/@…'}),facebook:inp(so.facebook,{placeholder:'Leave empty to hide'}),email:inp(so.email,{type:'email'}),creds:area(pairsToLines(d.credentials),5)};f.wa_ar.setAttribute('dir','rtl');
+ var err=h('p',{cls:'err small'});var url=function(v){v=v.trim();return v?(/^https:\/\//.test(v)?v:null):null;};
+ show(head('Contact & social'),backTo('#website'),h('div',{cls:'card'},field('Coach name',f.coach_name),field('WhatsApp Business (with country code)',f.whatsapp),field('WhatsApp first message (English)',f.wa_en),field('WhatsApp first message (Arabic)',f.wa_ar),field('Instagram link',f.instagram),field('TikTok link',f.tiktok),field('YouTube link',f.youtube),field('Facebook link',f.facebook,'Empty = hidden on the website.'),field('Email (optional)',f.email),field('About you — one line each (“English | Arabic”)',f.creds)),
+  h('button',{cls:'btn main full',onclick:function(){var wa=f.whatsapp.value.replace(/[^0-9+]/g,'');if(wa&&!/^\+[0-9]{8,15}$/.test(wa)){err.textContent='Write the WhatsApp number with + and the country code.';return;}
+   var links={instagram:url(f.instagram.value),tiktok:url(f.tiktok.value),youtube:url(f.youtube.value),facebook:url(f.facebook.value)};for(var k in links)if(links[k]===null&&f[k].value.trim()){err.textContent='Links must start with https://';return;}
+   d.coach_name=f.coach_name.value.trim()||null;d.whatsapp=wa||null;d.wa_message_en=f.wa_en.value.trim()||null;d.wa_message_ar=f.wa_ar.value.trim()||null;d.social={instagram:links.instagram,tiktok:links.tiktok,youtube:links.youtube,facebook:links.facebook,email:f.email.value.trim()||null};d.credentials=linesToPairs(f.creds.value);
+   api('POST','site_settings',{id:1,data:d,updated_at:new Date().toISOString()},'resolution=merge-duplicates,return=minimal').then(function(){toast('Saved — the website shows it now');}).catch(function(e){err.textContent=e.message;});},text:'Save'}),err);}).catch(fail);}
+function backTo(hash){return h('button',{cls:'back',onclick:function(){location.hash=hash;},text:'‹ Back'});}
+function moreView(){drawTabs('more');var it=function(href,title,sub){return h('a',{cls:'item',href:href},h('div',{cls:'t'},h('div',{cls:'nm',text:title}),h('div',{cls:'sub',text:sub})),h('span',{cls:'muted',text:'›'}));};
+ show(head('More'),h('div',{cls:'list'},it('#links','Client links','New-client questionnaire links'),it('#alerts','Phone notifications','Turn on alerts on this device')));}
+
+// ───────── routing ─────────
+function route(){if(!S.sess){loginView();return;}var hs=location.hash.replace(/^#/,'');
+ if(hs.indexOf('s=')===0)return subView(hs.slice(2));if(hs.indexOf('c=')===0)return clientView(Number(hs.slice(2)));if(hs.indexOf('a=')===0)return appView(hs.slice(2));
+ if(hs.indexOf('p=')===0)return packageEdit(hs.slice(2));if(hs.indexOf('m=')===0)return methodEdit(hs.slice(2));if(hs.indexOf('t=')===0)return transEdit(hs.slice(2));
+ if(hs==='w=packages')return packagesView();if(hs==='w=methods')return methodsView();if(hs==='w=transformations')return transView();if(hs==='w=contact')return contactEdit();
+ if(hs==='apps')return appsView();if(hs==='website')return siteView();if(hs==='more')return moreView();
+ if(hs==='clients')return clientsView();if(hs==='links')return linksView();if(hs==='alerts')return alertsView();return inboxView();}
+// Lists are refreshed in the background; pages with something to edit are left alone.
+function curTab(hs){if(/^#?(a=|apps)/.test(hs))return 'apps';if(/^#?(w=|p=|m=|t=|website)/.test(hs))return 'website';if(/^#?(links|alerts|more)/.test(hs))return 'more';if(/^#?(c=|clients)/.test(hs))return 'clients';return 'inbox';}
+function refresh(){if(!S.sess)return;loadAll().then(function(){var hs=location.hash.replace(/^#/,'');if(hs===''||hs==='inbox'||hs==='clients'||hs==='apps')route();else drawTabs(curTab(hs));}).catch(function(){});}
+function start(){show(head('Inbox'),h('p',{cls:'muted',text:'Loading…'}));loadAll().then(route).catch(fail);
+ // Catch up on notifications that could not be sent at the moment a form arrived.
+ fn({}).catch(function(){});}
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')refresh();});
+setInterval(function(){if(document.visibilityState==='visible')refresh();},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.y2open){var u=String(e.data.y2open);var i=u.indexOf('#');location.hash=i>=0?u.slice(i):'inbox';refresh();}});
+S.sess=loadSess();if(S.sess)start();else loginView();
+})();
+</script>
+</body>
+</html>
