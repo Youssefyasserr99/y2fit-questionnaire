@@ -1,6 +1,6 @@
 {
-  "name": "Y2Fit Coach",
-  "short_name": "Y2Fit Coach",
+  "name": "2YFit Coach",
+  "short_name": "2YFit Coach",
   "start_url": "coach.html",
   "scope": "./",
   "display": "standalone",
